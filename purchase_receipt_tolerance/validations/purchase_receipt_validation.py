@@ -201,3 +201,22 @@ def get_approved_tolerance_po_items(doc):
 
 	return approved_po_items
 
+
+def get_tolerance_percentage_for_item(item_code):
+    settings = _get_settings()
+    if not settings:
+        return None
+
+    enable_global = bool(settings.get("enable_global_tolerance"))
+    enable_override = bool(settings.get("enable_item_override"))
+    global_percentage = flt(settings.get("global_tolerance_percentage"))
+
+    _validate_percentage(global_percentage, _("Global Tolerance Percentage"))
+
+    overrides = _get_item_overrides(settings) if enable_override else {}
+    return _get_tolerance_percentage(
+        item_code=item_code,
+        enable_global=enable_global,
+        global_percentage=global_percentage,
+        overrides=overrides,
+    )
